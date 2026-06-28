@@ -5,6 +5,7 @@ Requires: pip install pyautogui pynput PyQt6
 
 import os, sys, json, time, threading
 os.environ.setdefault("QT_ENABLE_HIGHDPI_SCALING", "0")
+os.environ.setdefault("QT_SCALE_FACTOR", "1")
 
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
@@ -13,7 +14,7 @@ from PyQt6.QtWidgets import (
     QFormLayout, QCheckBox, QMessageBox, QFileDialog, QFrame,
 )
 from PyQt6.QtCore import Qt, QTimer, pyqtSignal, QObject
-from PyQt6.QtGui import QPainter, QPen, QColor
+from PyQt6.QtGui import QPainter, QPen, QColor , QIcon
 
 try:
     import pyautogui, pynput
@@ -749,5 +750,7 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
     app.setStyleSheet(STYLE)
-    win = MainWindow(); win.show()
+    win = MainWindow()
+    win.setWindowIcon(QIcon("icon.ico"))
+    win.show()
     sys.exit(app.exec())
